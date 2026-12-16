@@ -5,6 +5,7 @@
 #include "core/SubMesh.h"
 #include <cstdint>
 #include <string>
+#include <vector>
 
 /// GPU mesh with one or more independently drawable submeshes.
 ///
@@ -35,6 +36,10 @@ public:
 
     /// Draws all submeshes in order.
     void DrawAll() const;
+
+    /// Replaces all vertex data (same vertex count, same indices) — for meshes animated on the CPU.
+    /// Bounds become the bounds of the new vertices (each submesh gets the whole-mesh bounds).
+    void UpdateVertices(const std::vector<VertexPNT>& vertices);
 
     [[nodiscard]] uint32_t           SubMeshCount()     const;
     [[nodiscard]] const SubMesh&     GetSubMesh(uint32_t i) const;

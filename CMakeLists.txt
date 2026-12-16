@@ -102,3 +102,12 @@ endif()
 
 add_subdirectory(src)
 add_subdirectory(test-app)
+
+# FluidApp: scenariji simulacije fluida (Incompressible-Fluid-3D-Simulation) u ovom rendereru.
+# Gradi se samo kad je renderer submodule tog repoa (simulacija u ../implementacija).
+if(EXISTS "${CMAKE_SOURCE_DIR}/../implementacija/CMakeLists.txt")
+        option(BUILD_FLUID_APP "Scenariji simulacije fluida (fluid-app/)" ON)
+        if(BUILD_FLUID_APP)
+                add_subdirectory(fluid-app)
+        endif()
+endif()

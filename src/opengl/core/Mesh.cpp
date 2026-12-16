@@ -128,6 +128,16 @@ Mesh& Mesh::operator=(Mesh&& other) noexcept {
     return *this;
 }
 
+void Mesh::UpdateVertices(const std::vector<VertexPNT>& vertices) {
+    if (!m_impl || vertices.size() != m_impl->vertexCount) {
+        spdlog::warn("[Mesh] UpdateVertices: vertex count mismatch");
+        return;
+    }
+    m_impl->vbo.UpdateData(vertices.data(), static_cast<GLsizeiptr>(vertices.size() * sizeof(VertexPNT)));
+    m_impl->localBounds = ComputeVertexBounds(vertices);
+    for (AABB& b : m_impl->submeshBounds) b = m_impl->localBounds;
+}
+
 void Mesh::DrawSubMesh(uint32_t i) const {
     if (!m_impl || i >= m_impl->submeshes.size()) {
         spdlog::warn("[Mesh] DrawSubMesh({}) out of range", i);
