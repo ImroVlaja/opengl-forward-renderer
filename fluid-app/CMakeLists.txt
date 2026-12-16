@@ -38,13 +38,5 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE "FLUID_SIM_DIR=\"${FLUID_SIM_
 # libomp140 pored exe-a (funkcija iz CMakeLists simulacije)
 fluid_copy_openmp_dll(${PROJECT_NAME})
 
-# Asseti renderera + nasi shaderi pored exe-a (program se pokrece iz foldera renderer/, kao TestApp)
-add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_SOURCE_DIR}/assets"
-        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-        "${CMAKE_CURRENT_SOURCE_DIR}/shaders"
-        "$<TARGET_FILE_DIR:${PROJECT_NAME}>/fluid-app/shaders"
-        COMMENT "Copying assets to fluid app output directory"
-)
+# Program radi iz foldera renderer/ (main sam prelazi u njega) i odatle cita assets/ i fluid-app/shaders/, pa se
+# nista ne kopira pored exe-a (assets/ renderera ima ~550 MB modela, a kopirao bi se pri svakom buildu).
