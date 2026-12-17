@@ -1,5 +1,8 @@
 #pragma once
 
+#include "FlowViz.h"
+#include "LavaViz.h"
+#include "CandleViz.h"
 #include "VolumeRenderer.h"
 #include "scene/Scene.h"
 
@@ -26,6 +29,7 @@ class Material;
 class MaterialInstance;
 class Mesh;
 class ShaderProgram;
+struct TriMesh;
 
 /// Jedan scenarij simulacije (S1, S2, ...) kao scena renderera.
 ///
@@ -108,6 +112,7 @@ private:
     std::string m_autoShotPath;
     float       m_autoShotTime = 0.0f;
     bool        m_shotRequested = false;   // F12
+    int         m_shotDelay = 0;           // frameova do snimka poslije vracanja minimiziranog prozora
     bool SaveScreenshot(const std::string& path) const;
     /// Slika scene (bez UI-ja) iz zadnjeg bafera, redovi odozgo nadolje.
     bool ReadViewport(std::vector<std::uint8_t>& rgb, int& w, int& h) const;
@@ -162,7 +167,35 @@ private:
     void AddMeshItem(const std::shared_ptr<Mesh>& mesh, const MaterialInstance* material, glm::vec3 translation,
                      glm::vec3 scale, bool castShadow = true);
     void BuildRoom();
-    void BuildObstacles();
+    /// Prepreke iz simulacije (glavna mreza i dodatne, svaka u boji svog scenarija); uz animirani model samo dodatne.
+    void BuildObstacles(bool animated);
+    void AddTriMesh(const TriMesh& tm, const MaterialInstance* material, bool castShadow = true);
+
+    // --- rekviziti i svjetla scenarija S15-S17 (samo prikaz) ---
+    // Tackasto svjetlo za svaki izvor vatre (cfg.extraSources sa theta / c ~ 1): jacina prati paljenje, gasenje i
+    // treperenje izvora u prikazanom trenutku.
+    struct FireLight {
+        std::size_t index;    // u GetLights().GetPointLights()
+        std::size_t source;   // u m_cfg.extraSources
+        float       base;     // jacina pri punom plamenu
+    };
+    std::vector<FireLight> m_fireLights;
+    std::vector<std::size_t> m_lavaLights;   // S15: crveni odsjaj rijeka lave na padini
+    MaterialInstance*      m_lavaMaterial = nullptr;   // S15: uzarena lava u krateru (emisivna)
+    void BuildScenarioProps();
+    void UpdateSceneLights(double t);
+    float SourceActivity(std::size_t source, double t) const;
+
+    // --- S18: tok bez dima (cestice krvi i presjek brzine) ---
+    bool               m_flow = false;
+    FlowViz            m_flowViz;
+    bool               m_keepVel = false;   // frameovi cuvaju brzinu umjesto dima (S18, S16)
+    bool               m_candles = false;   // S16: plamenovi i niti dima (CandleViz)
+    CandleViz          m_candleViz;
+    bool               m_lava = false;   // S15: rijeke lave i bombe (samo prikaz)
+    LavaViz            m_lavaViz;
+    std::vector<float> m_v0, m_v1, m_vel, m_velCell;
+    void BuildVesselDisplay();
 
     // Izgled iz naseg viewera (kamera, vatra, animirani model)
     SceneStyle m_sceneStyle;

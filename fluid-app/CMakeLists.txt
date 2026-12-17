@@ -17,6 +17,12 @@ add_executable(${PROJECT_NAME}
         src/FluidScene.cpp
         src/VolumeRenderer.h
         src/VolumeRenderer.cpp
+        src/FlowViz.h
+        src/FlowViz.cpp
+        src/LavaViz.h
+        src/LavaViz.cpp
+        src/CandleViz.h
+        src/CandleViz.cpp
         # iz naseg viewera, bez VTK-a: frameovi u RAM-u i animirani model
         "${FLUID_SIM_DIR}/src/render/FrameStore.cpp"
         "${FLUID_SIM_DIR}/src/render/AnimatedMesh.cpp"

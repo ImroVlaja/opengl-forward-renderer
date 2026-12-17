@@ -3,10 +3,11 @@
 //
 //   renderer\fluid.bat S12                      jedan scenarij
 //   renderer\fluid.bat S4 S5 --N 48             vise scenarija (tipke 1..9)
-//   build\fluid-app\Release\FluidApp.exe [S0..S13 ...] [--N 64] [--every K] [--steps K] [--threads T]
+//   build\fluid-app\Release\FluidApp.exe [S0..S18 ...] [--N 64] [--every K] [--steps K] [--threads T]
 //        [--max-ram MB] [--scene k] [--shot slika.png --at sekunde] [--video film.avi | --gif film.gif [--dur s]]
 //
-// Bez liste scenarija: S1 S2 S3 S4 S5 S7 S11 S12 S13. Tipke 1..9 biraju scenarij; racuna se samo aktivni, i to jednom
+// Bez liste scenarija: S1 S2 S3 S4 S5 S7 S11 S12 S13. Novi scenariji (rade se zasebno, npr. fluid.bat S15 S16 S17 S18):
+// S15 vulkan, S16 svijece, S17 zmaj napada dvorac, S18 krv kroz arteriju sa suzenjem (cestice i presjek brzine). Tipke 1..9 biraju scenarij; racuna se samo aktivni, i to jednom
 // (frameovi ostaju u RAM-u), a zatim se pusta glatko. P pauza, R ispocetka, F12 slika, F9 video.
 // Mis: lijevo okretanje, srednje (ili Shift+lijevo) pomjeranje, tockic zoom.
 
